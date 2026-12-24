@@ -662,12 +662,12 @@
       height: 40px;
       width: 141px; /* 588 : 167 */
       background: var(--on-xmas-red);
-      -webkit-mask: url('Card Image/TP_Up Coming-trim.png') left center / contain no-repeat;
-      mask: url('Card Image/TP_Up Coming-trim.png') left center / contain no-repeat;
+      -webkit-mask: url('Card Image/TP_Font/TP_Up Coming-trim.png') left center / contain no-repeat;
+      mask: url('Card Image/TP_Font/TP_Up Coming-trim.png') left center / contain no-repeat;
     }
 
     /* card solid-colour fallbacks */
-    .cc-allproduct { background: var(--xmas-red); }
+    .cc-hny { background: var(--xmas-red); }
     .cc-halloween { background: var(--xmas-red); }
     .cc-christmas { background: var(--xmas-red); }
     .cc-valentine { background: var(--xmas-red); }
@@ -688,13 +688,13 @@
     .ccard:hover::before { transform: scale(1.08); }
     /* TP_ art is transparent lettering on the card colour: contain keeps the whole word visible in the narrow collapsed strip */
     .festival-row .ccard::before { background-size: contain; background-repeat: no-repeat; }
-    .cc-allproduct::before { background-image: url('Card Image/TP_AllProduct.png'); }
-    .cc-halloween::before { background-image: url('Card Image/TP_Halloween.png'); }
-    .cc-christmas::before { background-image: url('Card Image/TP_Xmas.png'); }
-    .cc-valentine::before { background-image: url('Card Image/TP_Valentine.png'); }
-    .cc-cny::before       { background-image: url('Card Image/TP_CHNY.png'); }
-    .cc-newyear::before   { background-image: url('Card Image/TP_Headwear&Orientation.png'); }
-    .cc-material::before  { background-image: url('Card Image/TP_Ribbon.png'); }
+    .cc-hny::before { background-image: url('Card Image/TP_Font/TP_HNY.png'); }
+    .cc-halloween::before { background-image: url('Card Image/TP_Font/TP_Halloween.png'); }
+    .cc-christmas::before { background-image: url('Card Image/TP_Font/TP_Xmas.png'); }
+    .cc-valentine::before { background-image: url('Card Image/TP_Font/TP_Valentine.png'); }
+    .cc-cny::before       { background-image: url('Card Image/TP_Font/TP_CHNY.png'); }
+    .cc-newyear::before   { background-image: url('Card Image/TP_Font/TP_Headwear&Orientation.png'); }
+    .cc-material::before  { background-image: url('Card Image/TP_Font/TP_Ribbon.png'); }
 
     /* ══ Modal Category Buttons ══ */
     .modal-categories { display: none; flex-direction: column; gap: 8px; }
@@ -921,8 +921,8 @@
       height: 67px;
       width: min(237px, 100%); /* 588 : 167 */
       background: #fff;
-      -webkit-mask: url('Card Image/TP_Up Coming-trim.png') center / contain no-repeat;
-      mask: url('Card Image/TP_Up Coming-trim.png') center / contain no-repeat;
+      -webkit-mask: url('Card Image/TP_Font/TP_Up Coming-trim.png') center / contain no-repeat;
+      mask: url('Card Image/TP_Font/TP_Up Coming-trim.png') center / contain no-repeat;
     }
     .modal-upcoming-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); opacity: .5; flex-shrink: 0; }
 
@@ -1165,17 +1165,6 @@
         </div>
       </div>
       <div class="festival-row">
-        <a href="https://canva.link/gf67xll9c5niwbz" target="_blank" rel="noopener noreferrer" class="ccard cc-allproduct reveal">
-          <div class="ccard-overlay"></div>
-          <div class="ccard-body">
-            <h3 class="ccard-name">สินค้าทั้งหมด</h3>
-            <p class="ccard-desc">รวมสินค้าทุกหมวดหมู่ · Catalog ครบจบในที่เดียว</p>
-            <div class="ccard-cta-row">
-              <span class="ccard-cta">ดู Catalog →</span>
-              <span class="ccard-upcoming">See Product</span>
-            </div>
-          </div>
-        </a>
         <div class="ccard cc-halloween reveal" data-modal="halloween">
           <div class="ccard-overlay"></div>
           <div class="ccard-body">
@@ -1201,6 +1190,17 @@
             </div>
           </div>
         </div>
+        <a href="https://canva.link/hpny" target="_blank" rel="noopener noreferrer" class="ccard cc-hny reveal reveal-delay-2">
+          <div class="ccard-overlay"></div>
+          <div class="ccard-body">
+            <h3 class="ccard-name">Happy New Year</h3>
+            <p class="ccard-desc">ของตกแต่งปาร์ตี้ · เคาท์ดาวน์ · ต้อนรับปีใหม่</p>
+            <div class="ccard-cta-row">
+              <span class="ccard-cta">ดู Catalog →</span>
+              <span class="ccard-upcoming">See Product</span>
+            </div>
+          </div>
+        </a>
         <a href="#" class="ccard cc-valentine reveal reveal-delay-2" data-modal="valentine">
           <div class="ccard-overlay"></div>
           <div class="ccard-body">
