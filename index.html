@@ -281,9 +281,9 @@
       -webkit-mask: var(--layer-src) 50% 40% / cover no-repeat;
       mask: var(--layer-src) 50% 40% / cover no-repeat;
     }
-    .intro-bg     { --layer-src: url("Xmas/Heros/web/layer-1-bg.jpg"); }
-    .intro-tree   { --layer-src: url("Xmas/Heros/web/layer-2-tree.webp"); }
-    .intro-people { --layer-src: url("Xmas/Heros/web/layer-4-people.webp"); }
+    .intro-bg     { --layer-src: url("Festival BG/Xmas/Heros/web/layer-1-bg.jpg"); }
+    .intro-tree   { --layer-src: url("Festival BG/Xmas/Heros/web/layer-2-tree.webp"); }
+    .intro-people { --layer-src: url("Festival BG/Xmas/Heros/web/layer-4-people.webp"); }
     .intro-stack {
       position: absolute;
       inset: 0;
@@ -513,7 +513,7 @@
     }
     .festival-row .ccard:hover .ccard-desc { margin-bottom: 16px; }
 
-    /* ─── HIGHLIGHTED CARD (Christmas "New") ─── */
+    /* ─── HIGHLIGHTED CARD (Happy New Year "New") ─── */
     @property --halloween-beam-angle {
       syntax: '<angle>';
       inherits: false;
@@ -523,13 +523,13 @@
       position: relative;
     }
     .ccard-highlight-wrap .ccard { width: 100%; height: 100%; }
-    .ccard-highlight-wrap .cc-christmas {
+    .ccard-highlight-wrap .cc-hny {
       border: 2px solid #faf9f5;
     }
-    body.light-mode .ccard-highlight-wrap .cc-christmas {
+    body.light-mode .ccard-highlight-wrap .cc-hny {
       border-color: var(--brand-gold);
     }
-    .ccard-highlight-wrap .cc-christmas::after {
+    .ccard-highlight-wrap .cc-hny::after {
       content: '';
       position: absolute;
       inset: 0;
@@ -545,7 +545,7 @@
       mask-composite: exclude;
       animation: ccard-halloween-beam 4.5s linear infinite;
     }
-    body.light-mode .ccard-highlight-wrap .cc-christmas::after {
+    body.light-mode .ccard-highlight-wrap .cc-hny::after {
       background: conic-gradient(from var(--halloween-beam-angle),
         transparent 0deg, transparent 270deg, var(--brand-gold) 330deg, var(--brand-gold) 360deg);
     }
@@ -576,11 +576,41 @@
       border-radius: 100px;
       white-space: nowrap;
       pointer-events: none;
+      box-shadow: 0 0 0 2px var(--light); /* ring in the badge's own colour */
     }
     body.light-mode .ccard-badge {
       background: var(--brand-gold);
       color: #141413;
+      box-shadow: 0 0 0 2px var(--brand-gold);
     }
+
+    /* Status badges on the other cards: white text on red, no white frame (only Happy New Year is framed) */
+    .ccard-wrap { position: relative; }
+    .ccard-wrap .ccard { width: 100%; height: 100%; }
+    .festival-row .ccard-wrap {
+      flex: 1 1 48px;
+      transition: flex-grow .5s cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+    .festival-row .ccard-wrap:hover { flex-grow: 4; }
+    .ccard-badge-status {
+      font-size: 8px;
+      letter-spacing: .06em;
+      padding: 4px 10px;
+      background: var(--xmas-red);
+      color: var(--on-xmas-red);
+      box-shadow: 0 0 0 2px #141413; /* black ring so the red pill stays visible over the red card edge */
+    }
+    body.light-mode .ccard-badge-status {
+      background: var(--xmas-red);
+      color: var(--on-xmas-red);
+    }
+    /* Available: white pill, black text (fixed colours so it stays white/black in both themes) */
+    .ccard-badge-status.ccard-badge-available,
+    body.light-mode .ccard-badge-status.ccard-badge-available {
+      background: #faf9f5;
+      color: #141413;
+    }
+    .ccard-badge-status.ccard-badge-available { box-shadow: 0 0 0 2px #faf9f5; }
 
     .ccard {
       position: relative;
@@ -1030,11 +1060,11 @@
       /* Highlighted card stands out with extra height instead of extra width here (single column).
          min-height (not aspect-ratio) so it adds on top of the normal content-driven card
          height instead of replacing it; vw-based so the boost stays ~30%/50% across widths. */
-      .festival-row .ccard-highlight-wrap .cc-christmas {
+      .festival-row .ccard-highlight-wrap .cc-hny {
         min-height: 34vw;
         transition: min-height .35s ease;
       }
-      .festival-row .ccard-highlight-wrap:hover .cc-christmas { min-height: 40vw; }
+      .festival-row .ccard-highlight-wrap:hover .cc-hny { min-height: 40vw; }
     }
   </style>
 </head>
@@ -1165,19 +1195,22 @@
         </div>
       </div>
       <div class="festival-row">
-        <div class="ccard cc-halloween reveal" data-modal="halloween">
-          <div class="ccard-overlay"></div>
-          <div class="ccard-body">
-            <h3 class="ccard-name">Halloween</h3>
-            <p class="ccard-desc">ฟักทอง · แมงมุม · กระดูก · ของตกแต่งสยองขวัญ</p>
-            <div class="ccard-cta-row">
-              <span class="ccard-cta">ดู Catalog →</span>
-              <span class="ccard-upcoming">See Product</span>
+        <div class="ccard-wrap">
+          <span class="ccard-badge ccard-badge-status ccard-badge-available">Available</span>
+          <div class="ccard cc-halloween reveal" data-modal="halloween">
+            <div class="ccard-overlay"></div>
+            <div class="ccard-body">
+              <h3 class="ccard-name">Halloween</h3>
+              <p class="ccard-desc">ฟักทอง · แมงมุม · กระดูก · ของตกแต่งสยองขวัญ</p>
+              <div class="ccard-cta-row">
+                <span class="ccard-cta">ดู Catalog →</span>
+                <span class="ccard-upcoming">See Product</span>
+              </div>
             </div>
           </div>
         </div>
-        <div class="ccard-highlight-wrap">
-          <span class="ccard-badge">New</span>
+        <div class="ccard-wrap">
+          <span class="ccard-badge ccard-badge-status ccard-badge-available">Available</span>
           <div class="ccard cc-christmas reveal reveal-delay-1" data-modal="christmas">
             <div class="ccard-overlay"></div>
             <div class="ccard-body">
@@ -1190,61 +1223,76 @@
             </div>
           </div>
         </div>
-        <a href="https://canva.link/hpny" target="_blank" rel="noopener noreferrer" class="ccard cc-hny reveal reveal-delay-2">
-          <div class="ccard-overlay"></div>
-          <div class="ccard-body">
-            <h3 class="ccard-name">Happy New Year</h3>
-            <p class="ccard-desc">ของตกแต่งปาร์ตี้ · เคาท์ดาวน์ · ต้อนรับปีใหม่</p>
-            <div class="ccard-cta-row">
-              <span class="ccard-cta">ดู Catalog →</span>
-              <span class="ccard-upcoming">See Product</span>
+        <div class="ccard-highlight-wrap">
+          <span class="ccard-badge">New</span>
+          <a href="https://canva.link/hpny" target="_blank" rel="noopener noreferrer" class="ccard cc-hny reveal reveal-delay-2">
+            <div class="ccard-overlay"></div>
+            <div class="ccard-body">
+              <h3 class="ccard-name">Happy New Year</h3>
+              <p class="ccard-desc">ของตกแต่งปาร์ตี้ · เคาท์ดาวน์ · ต้อนรับปีใหม่</p>
+              <div class="ccard-cta-row">
+                <span class="ccard-cta">ดู Catalog →</span>
+                <span class="ccard-upcoming">See Product</span>
+              </div>
             </div>
-          </div>
-        </a>
-        <a href="#" class="ccard cc-valentine reveal reveal-delay-2" data-modal="valentine">
-          <div class="ccard-overlay"></div>
-          <div class="ccard-body">
-            <h3 class="ccard-name">Valentine</h3>
-            <p class="ccard-desc">หัวใจ · ดอกไม้ · ริบบิ้น · บอลลูนวาเลนไทน์</p>
-            <div class="ccard-cta-row">
-              <span class="ccard-cta">ดู Catalog →</span>
-              <span class="ccard-upcoming ccard-upcoming-img" role="img" aria-label="Up Coming"></span>
+          </a>
+        </div>
+        <div class="ccard-wrap">
+          <span class="ccard-badge ccard-badge-status">Coming Soon</span>
+          <a href="#" class="ccard cc-valentine reveal reveal-delay-2" data-modal="valentine">
+            <div class="ccard-overlay"></div>
+            <div class="ccard-body">
+              <h3 class="ccard-name">Valentine</h3>
+              <p class="ccard-desc">หัวใจ · ดอกไม้ · ริบบิ้น · บอลลูนวาเลนไทน์</p>
+              <div class="ccard-cta-row">
+                <span class="ccard-cta">ดู Catalog →</span>
+                <span class="ccard-upcoming ccard-upcoming-img" role="img" aria-label="Up Coming"></span>
+              </div>
             </div>
-          </div>
-        </a>
-        <a href="#" class="ccard cc-cny reveal reveal-delay-1" data-modal="cny">
-          <div class="ccard-overlay"></div>
-          <div class="ccard-body">
-            <h3 class="ccard-name">Chinese New Year</h3>
-            <p class="ccard-desc">โคมไฟ · ซองแดง · ดอกเหมย · ของตกแต่งตรุษจีน</p>
-            <div class="ccard-cta-row">
-              <span class="ccard-cta">ดู Catalog →</span>
-              <span class="ccard-upcoming ccard-upcoming-img" role="img" aria-label="Up Coming"></span>
+          </a>
+        </div>
+        <div class="ccard-wrap">
+          <span class="ccard-badge ccard-badge-status">Coming Soon</span>
+          <a href="#" class="ccard cc-cny reveal reveal-delay-1" data-modal="cny">
+            <div class="ccard-overlay"></div>
+            <div class="ccard-body">
+              <h3 class="ccard-name">Chinese New Year</h3>
+              <p class="ccard-desc">โคมไฟ · ซองแดง · ดอกเหมย · ของตกแต่งตรุษจีน</p>
+              <div class="ccard-cta-row">
+                <span class="ccard-cta">ดู Catalog →</span>
+                <span class="ccard-upcoming ccard-upcoming-img" role="img" aria-label="Up Coming"></span>
+              </div>
             </div>
-          </div>
-        </a>
-        <a href="#" class="ccard cc-newyear reveal reveal-delay-2" data-modal="newyear">
-          <div class="ccard-overlay"></div>
-          <div class="ccard-body">
-            <h3 class="ccard-name">อุปกรณ์สวมหัว และ งานปัจฉิม</h3>
-            <p class="ccard-desc">หมวก · วิ้ก · สายสะพายปัจฉิม</p>
-            <div class="ccard-cta-row">
-              <span class="ccard-cta">ดู Catalog →</span>
-              <span class="ccard-upcoming ccard-upcoming-img" role="img" aria-label="Up Coming"></span>
+          </a>
+        </div>
+        <div class="ccard-wrap">
+          <span class="ccard-badge ccard-badge-status">Coming Soon</span>
+          <a href="#" class="ccard cc-newyear reveal reveal-delay-2" data-modal="newyear">
+            <div class="ccard-overlay"></div>
+            <div class="ccard-body">
+              <h3 class="ccard-name">อุปกรณ์สวมหัว และ งานปัจฉิม</h3>
+              <p class="ccard-desc">หมวก · วิ้ก · สายสะพายปัจฉิม</p>
+              <div class="ccard-cta-row">
+                <span class="ccard-cta">ดู Catalog →</span>
+                <span class="ccard-upcoming ccard-upcoming-img" role="img" aria-label="Up Coming"></span>
+              </div>
             </div>
-          </div>
-        </a>
-        <a href="#" class="ccard cc-material reveal reveal-delay-3" data-modal="material">
-          <div class="ccard-overlay"></div>
-          <div class="ccard-body">
-            <h3 class="ccard-name">งานริบบิ้นและโบว์</h3>
-            <p class="ccard-desc">งานริบบิ้นทั้งแบบม้วนและแบบโบว์ทั้งหมด</p>
-            <div class="ccard-cta-row">
-              <span class="ccard-cta">ดู Catalog →</span>
-              <span class="ccard-upcoming ccard-upcoming-img" role="img" aria-label="Up Coming"></span>
+          </a>
+        </div>
+        <div class="ccard-wrap">
+          <span class="ccard-badge ccard-badge-status">Coming Soon</span>
+          <a href="#" class="ccard cc-material reveal reveal-delay-3" data-modal="material">
+            <div class="ccard-overlay"></div>
+            <div class="ccard-body">
+              <h3 class="ccard-name">งานริบบิ้นและโบว์</h3>
+              <p class="ccard-desc">งานริบบิ้นทั้งแบบม้วนและแบบโบว์ทั้งหมด</p>
+              <div class="ccard-cta-row">
+                <span class="ccard-cta">ดู Catalog →</span>
+                <span class="ccard-upcoming ccard-upcoming-img" role="img" aria-label="Up Coming"></span>
+              </div>
             </div>
-          </div>
-        </a>
+          </a>
+        </div>
       </div>
     </div>
   </section>
